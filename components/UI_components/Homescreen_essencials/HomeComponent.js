@@ -1,5 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {Alert, SafeAreaView, StyleSheet, Text, TouchableOpacity, View, Image} from "react-native";
+import {Alert, SafeAreaView, StyleSheet, Text, TouchableOpacity, View} from "react-native";
 import {styles} from "../../../styles/globalStyle";
 import {AntDesign, Entypo, FontAwesome5} from "@expo/vector-icons";
 import {Button, Caption, Searchbar, Subheading} from "react-native-paper";
@@ -8,12 +8,12 @@ import HomeTable from "./HomeTable";
 import storeObject from "../../../store/store";
 import {FabBtn} from "../Buttons";
 import RBSheet from "react-native-raw-bottom-sheet";
-import RadioButtonRN from "radio-buttons-react-native";
+import RadioButtonGroup from "../RadioButtonGroup";
 import filterAlgo from "../../Logic_Repository/filterAlgo";
 import sortAlgo from "../../Logic_Repository/sortAlgo";
 import homeScreenSearch from "../../Logic_Repository/searchLibrary/homeScreenSearch";
 import Colors from "../../../constants/Colors";
-import Modal from './Modal.js';
+import Modal from './Modal';
 import dbObject from '../../database/db';
 import * as Print from 'expo-print';
 import * as Permissions from 'expo-permissions';
@@ -21,9 +21,6 @@ import * as MediaLibrary from 'expo-media-library';
 import * as Sharing from 'expo-sharing'
 import * as FileSystem from 'expo-file-system'
 import Moment from 'moment';
-import logoImage from '../../../assets/images/logo.jpg';
-
-const logo = Image.resolveAssetSource(logoImage).uri
 
 
 // rcvble-take=2 AND give=0
@@ -663,7 +660,7 @@ function HomeComponent(props) {
 
 
                 <View style={[styles.container, {padding: 5, backgroundColor: 'white', borderRadius: 5}]}>
-                    <RadioButtonRN
+                    <RadioButtonGroup
                         data={sortingData}
                         selectedBtn={(e) => setSortingSelection(e.label)}
                         activeColor={'#4e54c8'}

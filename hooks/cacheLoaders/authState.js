@@ -1,4 +1,4 @@
-import auth from '@react-native-firebase/auth';
+import auth from '../../utils/firebaseAuth';
 import storeObject from "../../store/store";
 import globalStore from "../../redux/globalStore";
 import {setIsLoggedIn} from "../../redux/actions/personalsActions";

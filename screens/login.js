@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import {styles} from '../styles/globalStyle';
 import dbObject from "../components/database/db";
-import auth from '@react-native-firebase/auth';
+import auth from '../utils/firebaseAuth';
 import RBSheet from "react-native-raw-bottom-sheet";
 import CountryPicker from 'react-native-country-picker-modal'
 import layout from '../constants/Layout';

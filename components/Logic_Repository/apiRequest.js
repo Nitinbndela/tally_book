@@ -1,11 +1,15 @@
 import axios from "axios";
-import auth from '@react-native-firebase/auth';
+import auth from '../../utils/firebaseAuth';
 
 
 const apiRequest = async (method, api, data, contentType, isAuth) => {
     let apiConfig
     if(isAuth) {
         const user = auth().currentUser
+        if (!user || !user.getIdToken) {
+            throw new Error('Authenticated API requests are unavailable in the web build without native Firebase auth.')
+        }
+
         const token = await user.getIdToken()
         const url = 'postAuthApi/' + api
         apiConfig = {

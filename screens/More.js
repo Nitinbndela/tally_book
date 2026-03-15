@@ -13,7 +13,7 @@ import {
 
 import RBSheet from "react-native-raw-bottom-sheet";
 import {styles} from '../styles/globalStyle';
-import auth from '@react-native-firebase/auth';
+import auth from '../utils/firebaseAuth';
 import Header from '../navigation/shared/header';
 import dbObject from '../components/database/db';
 import storeObject from "../store/store";
@@ -135,7 +135,7 @@ function More(props) {
 
                     {
                         languageMapping.map(lanSet => (
-                          <View style={[styles.row, {
+                          <View key={lanSet.column1.lanKey} style={[styles.row, {
                               justifyContent: 'space-around',
                               width: "100%",
                               backgroundColor: 'transparent'

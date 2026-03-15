@@ -3,11 +3,15 @@ import { Asset } from 'expo-asset';
 
 const fetchTemplate = async (requireStatement) => {
     try{
+        if (typeof requireStatement === 'string') {
+            return requireStatement
+        }
+
         const asset = Asset.fromModule(requireStatement)
 
         if(!asset.localUri) {
             await asset.downloadAsync()
-            const str = await FileSystem.readAsStringAsync(asset.localUri)
+            const str = await FileSystem.readAsStringAsync(asset.localUri || asset.uri)
             return str
         }
         else {
@@ -16,7 +20,7 @@ const fetchTemplate = async (requireStatement) => {
         }
     }
     catch (e) {
-       await Promise.reject(e)
+       throw e
     }
 
 }

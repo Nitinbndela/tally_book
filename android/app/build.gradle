@@ -74,7 +74,7 @@ project.ext.react = [
         inputExcludes        : ["android/**", "ios/**"],
 
         // override which node gets called and with what additional arguments
-        nodeExecutableAndArgs: ["node"],
+        nodeExecutableAndArgs: ["node", "--openssl-legacy-provider"],
 
         // supply additional arguments to the packager
         extraPackagerArgs    : []
@@ -102,7 +102,7 @@ project.ext {
     ])
 }
 
-project.ext.react = [
+project.ext.react = project.ext.react + [
         entryFile   : "index.js",
         enableHermes: false
 ]

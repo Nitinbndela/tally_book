@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import * as Font from 'expo-font';
 // import * as SplashScreen from 'expo-splash-screen';
-import SplashScreen from 'react-native-splash-screen';
+import SplashScreen from '../utils/appSplashScreen';
 import * as React from 'react';
 import getExistingCustomers from "./cacheLoaders/getExistingCustomers";
 import getUserData from "./cacheLoaders/getUserData";

@@ -2,7 +2,7 @@ import React, {useState, useEffect} from 'react';
 import { View, Text,TextInput, StyleSheet, ProgressBarAndroid, Image, TouchableOpacity} from 'react-native';
 import {styles} from '../styles/globalStyle';
 import { Feather } from '@expo/vector-icons';
-import auth from '@react-native-firebase/auth';
+import auth from '../utils/firebaseAuth';
 import dbObject from "../components/database/db";
 import layout from '../constants/Layout'
 import {bindActionCreators} from "redux";
@@ -25,6 +25,12 @@ function ProfileEditScreen(props) {
     const user = auth().currentUser
 
     useEffect(() => {
+        if (!user) {
+            setUserName('')
+            setPhoneNumber('')
+            setBusinessName(props.personals.currentBookData['name'])
+            return
+        }
 
         setUserName(user.displayName)
         setPhoneNumber(user.phoneNumber)
@@ -37,6 +43,10 @@ function ProfileEditScreen(props) {
     async function handleSave() {
         setIsProgress(true)
         try{
+            if (!user) {
+                throw new Error('Profile editing is unavailable in the web build without native Firebase auth.')
+            }
+
             if(!user.displayName && name === null || name === '') {
                 setUserName(user.displayName)
             }

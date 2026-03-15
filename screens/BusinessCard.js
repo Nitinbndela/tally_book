@@ -53,7 +53,7 @@ export default function BusinessCard() {
 
 
         PersonalData['_array'].forEach(function(item) {
-            fetchTemplate(templateObjects[0].templateRequire)
+            fetchTemplate(templateObjects[0].templateContent)
                 .then(function(str) {
                     const str1 = str.replace("${BUSINESS_NAME}", item.BUSINESS_NAME)
                     const str2 = str1.replace("${BUSINESS_TYPE}", item.BUSINESS_TYPE)

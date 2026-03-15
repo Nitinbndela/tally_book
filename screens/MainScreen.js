@@ -53,7 +53,7 @@ function MainScreen(props) {
 
                         {
                             languageMapping.map(lanSet => (
-                              <View style={[styles.row, {
+                              <View key={lanSet.column1.lanKey} style={[styles.row, {
                                   justifyContent: 'space-around',
                                   width: "100%",
                                   backgroundColor: 'transparent'

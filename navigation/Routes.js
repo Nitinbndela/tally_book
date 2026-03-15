@@ -10,7 +10,7 @@ import ViewReportScreen from "../screens/ViewReportScreen";
 import ContactScreen from "../screens/ContactScreen";
 import ProfileEditScreen from "../screens/ProfileEditScreen";
 import BusinessCard from "../screens/BusinessCard";
-import {Image, Text, TouchableOpacity, View} from "react-native";
+import {Image, TouchableOpacity, View} from "react-native";
 import {Entypo} from "@expo/vector-icons";
 import PDFViewer from "../screens/PDFViewer";
 import PaymentHistoryScreen from "../screens/PaymentHistoryScreen";
@@ -209,8 +209,7 @@ function Routes(props) {
 
           <Stack.Screen name="WelcomeScreen" component={WelcomeScreen}
                         options={{
-                          title: <Text
-                            style={{color: '#4e54c8'}}>{lang[lan]['lekha jhoka']}</Text>,
+                          title: lang[lan]['lekha jhoka'],
                           headerLeft: () => <Image
                             style={{width: 50, height: 50}}
                             source={require('../assets/images/logo.jpg')}/>
@@ -227,8 +226,7 @@ function Routes(props) {
         <>
           <Stack.Screen name="WelcomeScreen" component={WelcomeScreen}
                         options={{
-                          title: <Text
-                            style={{color: '#4e54c8'}}>{lang[lan]['lekha jhoka']}</Text>,
+                          title: lang[lan]['lekha jhoka'],
                           headerLeft: () => <Image
                             style={{width: 50, height: 50}}
                             source={require('../assets/images/logo.jpg')}/>

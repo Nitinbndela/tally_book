@@ -233,3 +233,4 @@ node_modules/
 web-build/
 
 # @end expo-cli
+node_modules
